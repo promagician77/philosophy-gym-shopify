@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+/* Standalone equivalent of the artifact runtime reset. */
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Philosophy Gym Relaunch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<style>
+:root{
+  --bg:#f4f1ed; --surface:#fffefc; --surface2:#ebe6e0; --ink:#1a1613; --ink2:#4d453e;
+  --muted:#7a7069; --line:#ddd5cc; --line2:#c9bfb4;
+  --iron:#c2410c; --patina:#0d7377; --ok:#15803d; --warn:#b45309; --bad:#b91c1c;
+  --ironSoft:#fdebe1; --patinaSoft:#ddf2f1; --okSoft:#e1f3e6; --warnSoft:#fbeeda; --badSoft:#fbe5e3;
+  --shadow:0 1px 2px rgba(26,22,19,.07),0 6px 18px -10px rgba(26,22,19,.22);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#141211; --surface:#1d1a18; --surface2:#262220; --ink:#f2eee9; --ink2:#c7bfb7;
+  --muted:#968c84; --line:#312c28; --line2:#453e38;
+  --iron:#fb7a3c; --patina:#2dd4bf; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --ironSoft:#38200f; --patinaSoft:#0d2e2c; --okSoft:#12301c; --warnSoft:#33260c; --badSoft:#3a1816;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px -12px rgba(0,0,0,.7);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141211; --surface:#1d1a18; --surface2:#262220; --ink:#f2eee9; --ink2:#c7bfb7;
+  --muted:#968c84; --line:#312c28; --line2:#453e38;
+  --iron:#fb7a3c; --patina:#2dd4bf; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --ironSoft:#38200f; --patinaSoft:#0d2e2c; --okSoft:#12301c; --warnSoft:#33260c; --badSoft:#3a1816;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px -12px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+h1,h2,h3,h4,.disp{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;letter-spacing:.005em;text-wrap:balance;margin:0}
+.mono{font-family:var(--mono)}
+
+/* masthead */
+.mast{padding-block:30px 20px;border-bottom:3px solid var(--ink)}
+.plate{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.disc{width:40px;height:40px;border-radius:50%;background:var(--ink);position:relative;flex:none}
+.disc::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--bg)}
+.disc::before{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid var(--bg)}
+.mast h1{font-size:clamp(28px,6vw,44px);line-height:.98;text-transform:uppercase;letter-spacing:.01em}
+.mast .sub{color:var(--muted);font-size:13.5px;margin-top:8px;max-width:62ch}
+.kicker{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;color:var(--iron)}
+.toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.tbtn{font:inherit;font-size:12px;background:var(--surface);color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--iron);color:var(--iron)}
+
+/* note strip */
+.note{margin-top:16px;background:var(--surface2);border-left:3px solid var(--iron);padding:10px 14px;font-size:12.5px;color:var(--ink2)}
+
+/* tabs */
+nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:22px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+nav.tabs button{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:14.5px;text-transform:uppercase;letter-spacing:.07em;
+  background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);padding:9px 13px;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button[aria-selected="true"]{color:var(--iron);border-bottom-color:var(--iron)}
+nav.tabs button .n{font-family:var(--mono);font-size:10.5px;opacity:.6;margin-right:5px}
+
+section.panel{padding-top:26px}
+.lede{font-size:16.5px;color:var(--ink2);max-width:70ch;margin:0 0 20px}
+.lede b{color:var(--ink);font-weight:600}
+h2.ph{font-size:clamp(20px,4vw,27px);text-transform:uppercase;margin-bottom:6px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.lbl{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.11em;font-size:11px;color:var(--muted)}
+
+/* controls */
+.ctl{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ctl input[type=range]{width:100%;accent-color:var(--iron)}
+.ctl select,.ctl input[type=number]{font:inherit;font-size:14px;padding:6px 8px;background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:3px;width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;
+  background:var(--surface);color:var(--ink2);border:1px solid var(--line2);border-radius:3px;padding:5px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.val{font-family:var(--mono);font-size:13px;color:var(--iron);font-weight:600}
+
+/* surfaces table */
+.surf{display:grid;grid-template-columns:22px 1fr;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.srow{display:contents}
+.srow > .sn{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--surface2);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.srow > .sb{background:var(--surface);border-bottom:1px solid var(--line);padding:9px 12px;min-width:0}
+.srow:last-child > .sn,.srow:last-child > .sb{border-bottom:none}
+.srow.unreach > .sn{background:var(--ironSoft);color:var(--iron);font-weight:700}
+.srow.unreach > .sb{background:var(--ironSoft)}
+.sname{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sname .t{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;color:var(--muted)}
+.sout{font-family:var(--mono);font-size:12.5px;color:var(--ink);word-break:break-word;margin-top:2px;line-height:1.5}
+.pill{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:10px;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.p-theme{background:var(--patinaSoft);color:var(--patina)}
+.p-shop{background:var(--ironSoft);color:var(--iron)}
+.p-ok{background:var(--okSoft);color:var(--ok)}
+.p-bad{background:var(--badSoft);color:var(--bad)}
+.p-warn{background:var(--warnSoft);color:var(--warn)}
+.p-mute{background:var(--surface2);color:var(--muted)}
+
+.guard{display:flex;gap:8px;align-items:flex-start;padding:8px 11px;border-radius:3px;font-size:13px;margin-top:6px}
+.guard.pass{background:var(--okSoft);color:var(--ok)}
+.guard.fail{background:var(--badSoft);color:var(--bad)}
+.guard .gid{font-family:var(--mono);font-weight:700;flex:none}
+
+.atc{margin-top:12px;padding:12px;border-radius:3px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:15px}
+.atc.live{background:var(--ink);color:var(--bg)}
+.atc.dead{background:var(--badSoft);color:var(--bad);border:1px dashed var(--bad)}
+
+/* generic table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:11px;color:var(--muted);text-align:left;padding:7px 9px;border-bottom:2px solid var(--line2);white-space:nowrap}
+td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+
+/* path cards */
+.paths{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.path{background:var(--surface);border:1px solid var(--line2);border-radius:4px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.path[aria-pressed="true"]{border-color:var(--iron);border-width:2px;padding:13px;background:var(--ironSoft)}
+.path h4{font-size:17px;text-transform:uppercase;margin-bottom:3px}
+.path .p-sub{font-size:12.5px;color:var(--muted)}
+
+/* list rows */
+.rows{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface)}
+.row{border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.rhead{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:none;padding:9px 12px;cursor:pointer}
+.rhead:hover{background:var(--surface2)}
+.rhead .rt{flex:1;min-width:0;font-size:13.5px}
+.rbody{padding:0 12px 12px 12px;font-size:12.5px;color:var(--ink2);display:grid;gap:5px}
+.rbody .kv{display:grid;grid-template-columns:132px 1fr;gap:8px}
+.rbody .kv dt{color:var(--muted);font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;padding-top:2px}
+.rbody .kv dd{margin:0}
+
+/* counters */
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cnt{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:9px 13px;min-width:92px}
+.cnt .num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:25px;line-height:1}
+.cnt .cl{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-family:"Barlow Condensed",sans-serif;font-weight:600}
+
+/* bars */
+.bar{height:8px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--iron)}
+
+/* checkable */
+.chk{display:flex;gap:9px;align-items:flex-start;padding:8px 11px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border-bottom:none}
+.chk input{margin-top:3px;accent-color:var(--iron);flex:none}
+.chk .ct{font-size:13.5px}
+.chk .cs{font-size:12px;color:var(--muted)}
+.chk.done .ct{text-decoration:line-through;color:var(--muted)}
+
+/* timeline */
+.week{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+.whead{display:flex;gap:12px;align-items:center;padding:10px 13px;background:var(--surface2);flex-wrap:wrap}
+.whead .wn{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;text-transform:uppercase}
+.whead .wd{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.whead .wh{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--iron);font-weight:600}
+.task{display:flex;gap:10px;padding:7px 13px;border-top:1px solid var(--line);font-size:13px;align-items:baseline}
+.task .th{font-family:var(--mono);font-size:11.5px;color:var(--muted);flex:none;width:34px}
+.task .tt{flex:1;min-width:0}
+.task .tg{font-size:11.5px;color:var(--patina);display:block;margin-top:1px}
+.gateline{background:var(--ironSoft);color:var(--iron);font-size:11.5px;padding:5px 13px;font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;border-top:1px solid var(--line)}
+
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.callout{background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--patina);border-radius:3px;padding:12px 14px;font-size:13px;color:var(--ink2);margin-top:14px}
+.callout b{color:var(--ink)}
+.quote{font-family:var(--mono);font-size:12.5px;background:var(--surface2);border-left:3px solid var(--iron);padding:10px 13px;color:var(--ink2);margin-top:10px;white-space:pre-wrap}
+.small{font-size:12px;color:var(--muted)}
+ul.tight{margin:6px 0 0;padding-left:18px}
+ul.tight li{margin-bottom:3px}
+@media (max-width:420px){
+  .rbody .kv{grid-template-columns:1fr;gap:1px}
+  .surf{grid-template-columns:18px 1fr}
+}
+</style>
+
+<div class="wrap">
+<header class="mast">
+  <div class="toprow">
+    <div class="plate">
+      <div class="disc"></div>
+      <div>
+        <div class="kicker">Shopify relaunch build plan</div>
+        <h1>Philosophy Gym</h1>
+      </div>
+    </div>
+    <button class="tbtn" id="themeBtn" type="button">Theme: auto</button>
+  </div>
+  <p class="sub">Nine working tabs behind the application. Built from your ten deliverables and your five apply items. Kickoff 10 November, controlled soft launch 8 to 10 December.</p>
+  <div class="note"><b>No invented numbers.</b> Nothing here states a figure about your business. Catalog counts are the estimates from your own post. Prices in the unit builder are worked examples you can change. There are no fees on this page; the fee is in the letter.</div>
+</header>
+
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<main id="panels"></main>
+
+<div class="foot">Built for the Philosophy Gym application by Jeff. Two font families and no carousels, the same performance rule you set in deliverable 9.</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var money=function(n){return "$"+n.toFixed(2)};
+
+/* ---------------- theme toggle ---------------- */
+var modes=["auto","light","dark"],mi=0;
+$("#themeBtn").addEventListener("click",function(){
+  mi=(mi+1)%3; var m=modes[mi];
+  if(m==="auto"){document.documentElement.removeAttribute("data-theme");}
+  else{document.documentElement.setAttribute("data-theme",m);}
+  this.textContent="Theme: "+m;
+});
+
+/* ================= TAB 1 : UNIT CONTRACT ================= */
+var U={w:25,n:2,noun:"dumbbell",price:119,stock:4,stale:false,noNoun:false,tw:50,tn:2};
+function packNoun(n){return n===1?"single":n===2?"pair":"set of "+n}
+function plural(noun,n){return n===1?noun:noun+"s"}
+function fmt(x){return (Math.round(x*10)/10).toString().replace(/\.0$/,"")}
+
+function unitPanel(){
+  return ''+
+  '<h2 class="ph">The unit contract</h2>'+
+  '<p class="lede">Your brief names <b>six</b> surfaces that must agree. There are nine. Move the controls and watch all nine. The three with an orange bar are rendered by Shopify, not by the theme, and they print the product title and the variant title and nothing else.</p>'+
+  '<div class="grid g2">'+
+    '<div class="card">'+
+      '<div class="lbl" style="margin-bottom:10px">Variant metafields</div>'+
+      '<div class="grid" style="gap:12px">'+
+        '<div class="ctl"><label for="uw">unit.item_weight_lb <span class="val" id="uwv"></span></label>'+
+          '<input type="range" id="uw" min="2.5" max="100" step="2.5" value="25"></div>'+
+        '<div class="ctl"><span class="lbl">unit.items_included</span><div class="seg" id="un"></div></div>'+
+        '<div class="ctl"><label class="lbl" for="unoun">unit.unit_noun</label>'+
+          '<select id="unoun"><option>dumbbell</option><option>kettlebell</option><option>plate</option><option>mace</option><option>club</option></select></div>'+
+        '<div class="ctl"><label class="lbl" for="upr">Pack price (worked example)</label>'+
+          '<input type="number" id="upr" min="1" step="1" value="119"></div>'+
+      '</div>'+
+      '<div class="lbl" style="margin:16px 0 8px">Break it on purpose</div>'+
+      '<label class="chk" style="border:1px solid var(--line);border-radius:3px;margin-bottom:6px"><input type="checkbox" id="ustale"><span><span class="ct">Stale variant title</span><span class="cs">The stored title keeps its old numbers while the metafields move. This is what a duplicated variant looks like in week 3.</span></span></label>'+
+      '<label class="chk" style="border:1px solid var(--line);border-radius:3px"><input type="checkbox" id="unonoun"><span><span class="ct">unit_noun not set</span><span class="cs">One missing metafield on one variant out of roughly 600.</span></span></label>'+
+      '<div id="uguards" style="margin-top:12px"></div>'+
+      '<div id="uatc"></div>'+
+    '</div>'+
+    '<div>'+
+      '<div class="lbl" style="margin-bottom:8px">Generated variant title (store data, written at import)</div>'+
+      '<div class="quote" id="uvt" style="margin-top:0"></div>'+
+      '<div class="lbl" style="margin:16px 0 8px">The nine surfaces</div>'+
+      '<div class="surf" id="usurf"></div>'+
+      '<div class="callout"><b>Why the variant title and not a line item property.</b> A property survives into checkout and the order email. It does not survive a marketplace order placed through your channel manager, and it does not survive a re-order from the customer account. The variant title does all three.</div>'+
+    '</div>'+
+  '</div>';
+}
+
+function unitRender(){
+  var w=U.w,n=U.n,noun=U.noNoun?"":U.noun;
+  var total=w*n, pn=packNoun(n), tpn=packNoun(U.tn);
+  var vt=fmt(w)+" lb "+pn.charAt(0).toUpperCase()+pn.slice(1)+(U.tn>1?" ("+fmt(U.tw)+" lb total)":"");
+  if(U.stale) vt=fmt(w)+" lb "+tpn.charAt(0).toUpperCase()+tpn.slice(1)+(U.tn>1?" ("+fmt(U.tw)+" lb total)":"");
+  var g1=!U.noNoun, g2=(n===1)||(U.tw===total), g3=(U.tn===n);
+  var ok=g1&&g2&&g3;
+  var per=U.price/n;
+  $("#uwv").textContent=fmt(w)+" lb";
+  $("#uvt").textContent=vt;
+
+  var guards=[
+    [g1,"G1","all three metafields present and non zero", U.noNoun?"unit.unit_noun is empty, so this variant cannot describe itself":"item_weight_lb, items_included and unit_noun all set"],
+    [g2,"G2","weight x count equals the total in the title", g2?fmt(w)+" x "+n+" = "+fmt(total)+" lb, and the title says "+fmt(n===1?w:U.tw)+" lb":fmt(w)+" x "+n+" = "+fmt(total)+" lb, but the title says "+fmt(U.tw)+" lb"],
+    [g3,"G3","pack noun matches items_included", g3?'items_included is '+n+' so the title reads "'+pn+'"':'items_included is '+n+' so the title should read "'+pn+'", it reads "'+tpn+'"']
+  ];
+  $("#uguards").innerHTML=guards.map(function(g){
+    return '<div class="guard '+(g[0]?"pass":"fail")+'"><span class="gid">'+g[1]+'</span><span>'+esc(g[0]?g[3]:g[3])+'</span></div>';
+  }).join("");
+  $("#uatc").innerHTML= ok
+    ? '<div class="atc live">Add to cart</div>'
+    : '<div class="atc dead">Add to cart not rendered</div><p class="small" style="margin:7px 0 0">A variant that cannot describe itself is not sellable. The snippet prints a build error in the theme editor and the template withholds the button.</p>';
+
+  var nounShown = U.noNoun ? "item" : noun;
+  var rows=[
+    [1,"Variant selector","theme", fmt(w)+" lb "+pn.charAt(0).toUpperCase()+pn.slice(1)],
+    [2,"Price block","theme", money(U.price)+" per "+pn + (n>1? "   /   "+money(per)+" per "+nounShown : "")],
+    [3,"Image alt text","theme", n===1 ? "One "+fmt(w)+" lb "+nounShown+", sold singly" : n+" x "+fmt(w)+" lb "+plural(nounShown,n)+", sold as a "+pn],
+    [4,"Stock line","theme", U.stock>0 ? U.stock+" "+(U.stock===1?pn:pn+"s")+" in stock" : "Out of stock"],
+    [5,"Cart line","theme", fmt(w)+" lb each / "+n+" included / "+fmt(total)+" lb total"],
+    [6,"Collection card","theme", n===1?"Sold singly":"Sold as a "+pn],
+    [7,"Checkout line item","shopify","Rubber Hex Dumbbell - "+vt],
+    [8,"Order confirmation email","shopify","Rubber Hex Dumbbell - "+vt],
+    [9,"Packing slip","shopify","Rubber Hex Dumbbell - "+vt+"   x1"]
+  ];
+  $("#usurf").innerHTML=rows.map(function(r){
+    var un=r[2]==="shopify";
+    return '<div class="srow'+(un?" unreach":"")+'">'+
+      '<div class="sn">'+r[0]+'</div>'+
+      '<div class="sb"><div class="sname"><span class="t">'+esc(r[1])+'</span>'+
+        '<span class="pill '+(un?"p-shop":"p-theme")+'">'+(un?"theme cannot reach":"theme renders")+'</span></div>'+
+        '<div class="sout">'+esc(r[3])+'</div></div></div>';
+  }).join("");
+}
+
+function unitInit(){
+  var seg=$("#un");
+  [1,2,3,4,6].forEach(function(v){
+    var b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("aria-pressed",v===U.n);
+    b.addEventListener("click",function(){
+      U.n=v; if(!U.stale){U.tn=v;U.tw=U.w*v;}
+      Array.prototype.forEach.call(seg.children,function(c){c.setAttribute("aria-pressed",c===b)});
+      unitRender();
+    });
+    seg.appendChild(b);
+  });
+  $("#uw").addEventListener("input",function(){U.w=parseFloat(this.value); if(!U.stale){U.tw=U.w*U.n;} unitRender();});
+  $("#unoun").addEventListener("change",function(){U.noun=this.value;unitRender();});
+  $("#upr").addEventListener("input",function(){U.price=Math.max(1,parseFloat(this.value)||1);unitRender();});
+  $("#ustale").addEventListener("change",function(){U.stale=this.checked; if(!U.stale){U.tw=U.w*U.n;U.tn=U.n;} unitRender();});
+  $("#unonoun").addEventListener("change",function(){U.noNoun=this.checked;unitRender();});
+  unitRender();
+}
+
+/* ================= TAB 2 : GROUPING ================= */
+var PATHS=[
+ {k:"A",name:"Combined listings",sub:"Shopify's native parent and child. The same shape as your channel manager."},
+ {k:"B",name:"True variant merge",sub:"Separate products become variants of one product."},
+ {k:"C",name:"Link and defer",sub:"Your own fallback. Separate, complete, clearly linked."}
+];
+var PROWS=[
+ ["Child product IDs",["kept","deleted","kept"]],
+ ["Variant IDs",["kept","new","kept"]],
+ ["SKUs",["kept","carried by hand","kept"]],
+ ["Existing product URLs",["kept","301 written by hand","kept"]],
+ ["Review mapping",["survives","re-mapped by SKU first","survives"]],
+ ["Google feed item IDs",["survive","re-issued","survive"]],
+ ["Marketplace listings via channel manager",["blocked, online store only","survive if keyed to SKU","survive"]],
+ ["Category filters on collection pages",["children excluded","full","full"]],
+ ["Shopify plan required",["Plus or enterprise","any","any"]],
+ ["Reversible after launch",["yes, children survive deletion","only while drafts exist","nothing to reverse"]],
+ ["Shopper sees one page per family",["yes","yes","no, two clicks"]],
+ ["Can be done inside four weeks",["only if already on Plus","per family, if validated","yes"]]
+];
+var PVERD=["bad","warn","ok"];
+function cls(t){
+ if(/deleted|blocked|excluded|new|re-issued|^no,/.test(t))return "p-bad";
+ if(/by hand|re-mapped|only|301/.test(t))return "p-warn";
+ return "p-ok";
+}
+var gSel=0;
+function groupPanel(){
+ return '<h2 class="ph">Three grouping paths</h2>'+
+ '<p class="lede">Deliverable 4 asks to <b>preserve existing identities where possible</b>. Deliverable 2 asks for <b>category relevant filters</b>. On Shopify those two pull in opposite directions. Pick a path and the table below shows what it keeps and what it costs.</p>'+
+ '<div class="paths" id="gpaths"></div>'+
+ '<div class="scroll" style="margin-top:14px"><table><thead><tr><th>What happens to</th><th id="gcol">Path A</th></tr></thead><tbody id="gbody"></tbody></table></div>'+
+ '<div id="gnote"></div>'+
+ '<div class="quote">Shopify help centre, Combined listings:\n\n  "The Shopify Combined Listings app is available only on Plus and\n   enterprise commerce plans."\n\n  "Currently combined listings can only be sold through the Online\n   Store sales channel."\n\n  "When filtering product options with the Shopify Search &amp; Discovery\n   app, the child products of a combined listing won’t be included in\n   the filter results."</div>'+
+ '<div class="callout"><b>The question that decides this.</b> Whether your channel manager stores Shopify product IDs, variant IDs or SKUs against your listings. If it stores product IDs, path B breaks every listing in a merged family and path C becomes the only option. That export is the first thing I would ask for on day one.</div>';
+}
+var GNOTES=[
+ 'Path A keeps everything and is closed to you unless the store is already on Plus. Even on Plus, the filter exclusion is the problem: weight is the filter that matters most in free weights, and the children are the weights.',
+ 'Path B gives one clean page, every sales channel and no plan gate. It pays for that by deleting the child product records. Everything keyed to a product ID points at nothing afterwards. Survivable when the channel manager keys on SKU, and only then.',
+ 'Path C is your own fallback and the correct default. Nothing is destroyed, filters work, every channel works, and the merge becomes a January task with the validation already written. The cost is two clicks instead of one.'
+];
+function groupRender(){
+ var i=gSel;
+ $("#gcol").textContent="Path "+PATHS[i].k+" - "+PATHS[i].name;
+ $("#gbody").innerHTML=PROWS.map(function(r){
+   return '<tr><td>'+esc(r[0])+'</td><td><span class="pill '+cls(r[1][i])+'">'+esc(r[1][i])+'</span></td></tr>';
+ }).join("");
+ $("#gnote").innerHTML='<div class="callout" style="border-left-color:var(--iron)">'+esc(GNOTES[i])+'</div>';
+ Array.prototype.forEach.call($("#gpaths").children,function(c,j){c.setAttribute("aria-pressed",j===i)});
+}
+function groupInit(){
+ var w=$("#gpaths");
+ PATHS.forEach(function(p,j){
+   var b=document.createElement("button");b.type="button";b.className="path";
+   b.innerHTML='<div class="kicker">Path '+p.k+'</div><h4>'+esc(p.name)+'</h4><div class="p-sub">'+esc(p.sub)+'</div>';
+   b.addEventListener("click",function(){gSel=j;groupRender();});
+   w.appendChild(b);
+ });
+ groupRender();
+}
+
+/* ================= TAB 3 : SHARED DATA ================= */
+var DATA=[
+["Install preview theme from Git","theme","theme asset files on an unpublished theme","no","no","any time","delete theme"],
+["Edit sections, templates, snippets","theme","theme files only","no","no","any time","git revert and re-push"],
+["Change theme settings, colours, type","theme","settings_data.json on that theme","no","no","any time","git revert"],
+["Create a new template suffix","theme","theme files only","no","no","any time","delete template file"],
+["Add an app embed block","theme","settings_data.json on that theme","no","no","any time","toggle off"],
+["Assign a template to a product","shared","the product record's template_suffix field","yes","yes","week 2, scheduled","re-assign previous suffix from export"],
+["Create or rename a collection","shared","collection records and their handles","yes","yes","week 2, scheduled","delete collection and restore handle"],
+["Change collection conditions","shared","which products are in the collection","yes","yes","week 2, scheduled","restore saved condition set"],
+["Edit the navigation menu","shared","linklists used by every published theme","no","no","week 2, scheduled","restore menu from export"],
+["Create metafield definitions","shared","store level custom data under Settings","yes","yes","week 1, with owner","delete definition only, keep values"],
+["Delete a metafield definition","shared","can delete every value if the wrong option is chosen","yes","yes","never without owner","none if values were deleted"],
+["Write metafield values in bulk","shared","product and variant records","yes","yes","week 3, scheduled","re-import previous values from export"],
+["Change a product title","shared","checkout, email, packing slip and every channel","yes","yes","week 3, scheduled","re-import from export"],
+["Change a variant title or option names","shared","variant records and every listing keyed to them","yes","yes","week 3, scheduled","re-import from export"],
+["Change a product handle","shared","the URL, plus an auto created redirect","yes","yes","week 4, scheduled","restore handle and remove redirect"],
+["Merge products into variants","shared","deletes child product records and their IDs","yes","yes","week 1 validation, then week 2","export restore only if IDs are unreferenced"],
+["Create a combined listing","shared","parent and child product relationship","yes","yes","Plus plan only","delete listing, children survive"],
+["Change inventory quantity","shared","inventory levels by location","yes","yes","never by me","owner restores"],
+["Change price or compare at price","shared","price fields read by every channel","yes","yes","never by me","owner restores"],
+["Publish or unpublish a product","shared","sales channel availability","yes","yes","week 4, scheduled","re-publish"],
+["Add a URL redirect","shared","store level redirect table","no","no","launch day","delete redirect"],
+["Install an app","shared","scopes, webhooks and often a web pixel","yes","yes","week 3, scheduled","uninstall and verify pixel removed"],
+["Add a web pixel","shared","Settings, Customer events. Runs on the published theme now.","no","no","week 4, scheduled","disconnect pixel"],
+["Configure the Google sales channel","shared","feed contents and item identity","yes","yes","week 4, scheduled","pause channel"],
+["Upload images to Files","shared","store level CDN library","no","no","any time","delete file"],
+["Edit notification email templates","shared","order emails for every channel order","no","yes","week 4, scheduled","restore default template"],
+["Change checkout settings","shared","checkout for all live orders","no","yes","never by me","owner restores"],
+["Place a test order","shared","a real order, inventory movement and channel sync","yes","yes","week 4 rehearsal only","cancel, refund and restock with owner"],
+["Publish the theme","shared","swaps the live storefront","no","yes","launch window","publish previous theme"],
+["Remove an unused app","shared","can delete that app's metafields and its pixel","yes","yes","week 3, scheduled","reinstall does not restore data"]
+];
+var dFilter="all";
+function dataPanel(){
+ var sh=DATA.filter(function(r){return r[1]==="shared"}).length;
+ return '<h2 class="ph">Theme only, or shared store data</h2>'+
+ '<p class="lede">Deliverable 5, which you said you would ask about before award. A preview theme is not an isolated environment. Here is every change this project makes, classified. Click any row.</p>'+
+ '<div class="counts"><div class="cnt"><div class="num">'+DATA.length+'</div><div class="cl">changes</div></div>'+
+ '<div class="cnt"><div class="num" style="color:var(--patina)">'+(DATA.length-sh)+'</div><div class="cl">theme only</div></div>'+
+ '<div class="cnt"><div class="num" style="color:var(--iron)">'+sh+'</div><div class="cl">shared data</div></div>'+
+ '<div class="cnt"><div class="num" style="color:var(--bad)">'+DATA.filter(function(r){return r[3]==="yes"}).length+'</div><div class="cl">seen by the channel manager</div></div></div>'+
+ '<div class="seg" id="dseg" style="margin-bottom:10px"></div>'+
+ '<div class="rows" id="drows"></div>'+
+ '<div class="callout"><b>Three your own list leaves out.</b> Your brief names products, collections, menus and redirects. Metafield definitions are store level and deleting one with the wrong option deletes every value behind it. Installing an app registers a web pixel under Settings, Customer events, which runs against the <i>published</i> theme straight away. And the store being offline does not help: your channel manager reads the same records through the API whether or not shoppers can see them.</div>';
+}
+function dataRender(){
+ var rows=DATA.filter(function(r){return dFilter==="all"||r[1]===dFilter});
+ $("#drows").innerHTML=rows.map(function(r,i){
+  return '<div class="row"><button class="rhead" type="button" data-i="'+i+'">'+
+   '<span class="pill '+(r[1]==="shared"?"p-shop":"p-theme")+'">'+(r[1]==="shared"?"shared":"theme")+'</span>'+
+   '<span class="rt">'+esc(r[0])+'</span>'+
+   (r[4]==="yes"?'<span class="pill p-warn">owner</span>':'')+
+   '</button><div class="rbody" hidden><dl class="kv">'+
+   '<dt>Touches</dt><dd>'+esc(r[2])+'</dd>'+
+   '<dt>Channel manager</dt><dd>'+(r[3]==="yes"?"reads it":"does not read it")+'</dd>'+
+   '<dt>Window</dt><dd>'+esc(r[5])+'</dd>'+
+   '<dt>Rollback</dt><dd>'+esc(r[6])+'</dd></dl></div></div>';
+ }).join("");
+ Array.prototype.forEach.call($("#drows").querySelectorAll(".rhead"),function(b){
+  b.addEventListener("click",function(){var bd=this.nextElementSibling;bd.hidden=!bd.hidden;});
+ });
+ Array.prototype.forEach.call($("#dseg").children,function(c){c.setAttribute("aria-pressed",c.dataset.f===dFilter)});
+}
+function dataInit(){
+ var s=$("#dseg");
+ [["all","All 30"],["theme","Theme only"],["shared","Shared store data"]].forEach(function(f){
+  var b=document.createElement("button");b.type="button";b.textContent=f[1];b.dataset.f=f[0];
+  b.addEventListener("click",function(){dFilter=f[0];dataRender();});
+  s.appendChild(b);
+ });
+ dataRender();
+}
+
+/* ================= TAB 4 : THEME AND APPS ================= */
+var REQ=[
+["Brand styling and homepage sections","D1","native","Dawn theme settings and sections"],
+["Company owned Git repo for custom code","D1","native","Shopify GitHub integration on its own branch"],
+["Preview theme for review","D1","native","unpublished theme plus preview link"],
+["Theme licence","D1","native","Dawn, free, and gets Shopify features first"],
+["Shallow category structure","D2","native","collections plus a two level main menu"],
+["Breadcrumbs","D2","code","snippet reading seo.breadcrumb_parent, about 40 lines"],
+["Native search","D2","native","Shopify search with predictive results"],
+["Category relevant filters","D2","app","Shopify Search and Discovery, first party, free"],
+["Filter on weight and pack type","D2","app","Search and Discovery metafield filters"],
+["Colour swatch filters","D2","code","Search and Discovery does not do swatches in collection filters"],
+["Certified Open Box template, unpublished","D2","code","alternate collection template plus a product template suffix"],
+["Guides hub","D2","native","page template plus a blog"],
+["Clear weight and size selection","D3","code","button group selector, not a dropdown"],
+["Unmistakable single, pair, set quantity","D3","code","snippets/unit-contract.liquid"],
+["Variant title carries the unit","D3","shared","generated during catalog import, not by the theme"],
+["Metafield driven spec tables","D3","native","metafield definitions plus dynamic sources"],
+["Mobile add to cart preserving selection","D3","code","sticky bar bound to the selected variant"],
+["Related products","D3","native","Shopify product recommendations"],
+["Sibling weights strip","D3","code","snippet reading grouping.sibling_handles"],
+["Delivery information before checkout","D3","code","block reading the delivery.* metafields"],
+["Prop 65 and product warnings","D3","code","must render before purchase, not inside a tab"],
+["Trust strip near add to cart","D3","native","Dawn section placed in the product template"],
+["Collection cards showing purchase unit","D3","code","card snippet calling unit-contract, surface card"],
+["Product grouping","D4","shared","validated merge, or path C"],
+["Loyalty, 1 point per dollar, referral","D6","app","Smile.io. Billed on monthly order volume."],
+["Review app retaining review history","D6","app","Judge.me. Flat fee, not order volume. Map by SKU."],
+["Accurate cart contents and quantities","D7","code","cart line calling unit-contract, surface cart"],
+["Accelerated payments verified","D7","native","Shopify Payments wallet settings"],
+["About, Contact, FAQ and policy pages","D7","native","page templates"],
+["Redirect map implementation","D8","native","URL redirects CSV import, shared store data"],
+["Product, Offer, AggregateRating schema","D8","code","one JSON-LD block, review app schema disabled"],
+["FAQ and BreadcrumbList schema","D8","code","built from the same metafields the page renders"],
+["GA4 ecommerce events","D8","native","Google and YouTube channel. One source only."],
+["GA4 refund handling","D8","outside","refunds/create webhook to Measurement Protocol"],
+["Consent and privacy handling","D8","native","Shopify customer privacy API plus a banner"],
+["Sitemap and Search Console","D8","native","Shopify sitemap plus DNS or meta verification"],
+["Accessibility checks","D9","code","keyboard, focus, labels, contrast, tap targets"],
+["LCP image preloaded and never lazy loaded","D9","code","preload link plus loading eager on the first image"],
+["Two font families, font-display swap","D9","native","Shopify fonts are self hosted and already swap"],
+["Editing guide and recorded walkthrough","D10","none","documentation"]
+];
+var VERD={native:["Native",'p-ok'],code:["Theme code",'p-theme'],app:["App",'p-shop'],shared:["Shared data",'p-warn'],outside:["Outside the theme",'p-bad'],none:["Docs",'p-mute']};
+var rFilter="all";
+function themePanel(){
+ return '<h2 class="ph">Native, theme code, or an app</h2>'+
+ '<p class="lede">Apply item 2. Every requirement in your ten deliverables, with the mechanism named. <b>Four apps, two of them first party and free.</b> Nothing here needs a page builder.</p>'+
+ '<div class="counts" id="rcounts"></div>'+
+ '<div class="seg" id="rseg" style="margin-bottom:10px"></div>'+
+ '<div class="scroll"><table><thead><tr><th>Requirement</th><th>Ref</th><th>Verdict</th><th>Mechanism</th></tr></thead><tbody id="rbody"></tbody></table></div>'+
+ '<div class="callout"><b>Theme recommendation: Dawn.</b> Free, so none of the budget goes to a licence. It is Shopify\'s reference theme, so Online Store 2.0 features land there first and metafield binding needs no code. Your performance rules are its defaults: self hosted fonts that already swap, no carousel in the base, responsive srcset everywhere. Shopify\'s own combined listings page notes that non free themes may need code changes to display them, which is a quiet argument for the free one. The two paid themes worth naming are Symmetry and Warehouse, both built for deep catalogs with heavy filtering. I would not start there, because Search and Discovery already does the filtering and a paid theme is a second upgrade path to maintain.</div>'+
+ '<div class="callout" style="border-left-color:var(--iron)"><b>App charges, confirmed before install.</b> Smile.io bills on monthly order volume, so the tier depends on your order count and not on the features. Judge.me is a flat fee. Both get confirmed in writing against your actual volumes before anything is installed, which is what deliverable 6 asks for. Those charges are yours and are not in my fee.</div>';
+}
+function themeRender(){
+ var rows=REQ.filter(function(r){return rFilter==="all"||r[2]===rFilter});
+ $("#rbody").innerHTML=rows.map(function(r){
+  return '<tr><td>'+esc(r[0])+'</td><td class="mono" style="font-size:11.5px;color:var(--muted)">'+r[1]+'</td>'+
+  '<td><span class="pill '+VERD[r[2]][1]+'">'+VERD[r[2]][0]+'</span></td>'+
+  '<td style="color:var(--ink2)">'+esc(r[3])+'</td></tr>';
+ }).join("");
+ Array.prototype.forEach.call($("#rseg").children,function(c){c.setAttribute("aria-pressed",c.dataset.f===rFilter)});
+}
+function themeInit(){
+ var tally={};REQ.forEach(function(r){tally[r[2]]=(tally[r[2]]||0)+1});
+ $("#rcounts").innerHTML='<div class="cnt"><div class="num">'+REQ.length+'</div><div class="cl">requirements</div></div>'+
+  Object.keys(VERD).filter(function(k){return tally[k]}).map(function(k){
+   return '<div class="cnt"><div class="num">'+tally[k]+'</div><div class="cl">'+VERD[k][0]+'</div></div>';
+  }).join("");
+ var s=$("#rseg");
+ [["all","All"]].concat(Object.keys(VERD).filter(function(k){return tally[k]}).map(function(k){return [k,VERD[k][0]]})).forEach(function(f){
+  var b=document.createElement("button");b.type="button";b.textContent=f[1];b.dataset.f=f[0];
+  b.addEventListener("click",function(){rFilter=f[0];themeRender();});
+  s.appendChild(b);
+ });
+ themeRender();
+}
+
+/* ================= TAB 5 : METAFIELDS ================= */
+var MF=[
+["unit","item_weight_lb","number_decimal","Weight per item (lb)",1,"25.0"],
+["unit","items_included","number_integer","Items included",1,"2"],
+["unit","unit_noun","single_line_text_field","Unit noun",1,"dumbbell"],
+["unit","component_list","list.single_line_text_field","Pieces in set",0,"5 lb, 10 lb, 15 lb"],
+["spec","material","single_line_text_field","Material",1,"Rubber coated cast iron"],
+["spec","finish","single_line_text_field","Finish",0,"Matte black rubber"],
+["spec","handle_type","single_line_text_field","Handle",0,"Contoured chrome"],
+["spec","handle_diameter_mm","number_decimal","Handle diameter (mm)",0,"34.0"],
+["spec","grip_knurl","single_line_text_field","Knurling",0,"Medium"],
+["spec","length_in","dimension","Length",0,"13.5 in"],
+["spec","width_in","dimension","Width",0,"7.0 in"],
+["spec","height_in","dimension","Height",0,"7.0 in"],
+["spec","shipping_weight","weight","Shipping weight",1,"27.4 lb"],
+["spec","load_rating_lb","number_integer","Load rating (lb)",0,"1500"],
+["spec","country_of_origin","single_line_text_field","Country of origin",0,"Taiwan"],
+["spec","warranty_months","number_integer","Warranty (months)",0,"24"],
+["spec","assembly_required","boolean","Assembly required",0,"false"],
+["spec","diagram","file_reference","Dimension diagram",0,"hex-db-dims.svg"],
+["delivery","package_count","number_integer","Packages",1,"1"],
+["delivery","ships_as","single_line_text_field","Ships as",1,"Parcel"],
+["delivery","split_shipment","boolean","May ship separately",0,"false"],
+["delivery","lead_time_days","number_integer","Lead time (days)",0,"3"],
+["delivery","return_freight","single_line_text_field","Return freight terms",1,"Buyer pays return freight on freight items"],
+["delivery","residential_note","multi_line_text_field","Residential delivery note",0,"Curbside only. Liftgate on request."],
+["warning","prop65_required","boolean","Prop 65 warning required",1,"true"],
+["warning","prop65_chemical","list.single_line_text_field","Prop 65 chemicals",0,"Lead, DINP"],
+["warning","prop65_type","single_line_text_field","Prop 65 warning type",0,"Cancer and reproductive harm"],
+["warning","other","list.single_line_text_field","Other warnings",0,"Do not drop on bare concrete"],
+["grouping","family_key","single_line_text_field","Family key",1,"hex-db-rubber"],
+["grouping","sibling_handles","list.single_line_text_field","Other weights in this family",0,"hex-db-30, hex-db-35"],
+["grouping","channel_parent_id","single_line_text_field","Channel manager parent ID",1,"PG-HEXDB-RUB"],
+["feed","condition","single_line_text_field","Feed condition",1,"new"],
+["feed","gtin","single_line_text_field","GTIN",0,"00850012345678"],
+["feed","mpn","single_line_text_field","MPN",0,"PG-HD-25R"],
+["feed","unit_pricing_measure","single_line_text_field","Unit pricing measure",0,"50lb"],
+["feed","exclude","boolean","Exclude from feed",0,"false"],
+["seo","breadcrumb_parent","single_line_text_field","Breadcrumb parent collection",1,"free-weights"],
+["seo","faq","json","Product FAQ",0,"[{q,a}]"]
+];
+var NS=["unit","spec","delivery","warning","grouping","feed","seo"];
+var nsOn={unit:1,spec:1,delivery:1,warning:1,grouping:0,feed:0,seo:0};
+function mfPanel(){
+ return '<h2 class="ph">The metafield schema</h2>'+
+ '<p class="lede">Thirty eight definitions across seven namespaces, using real Shopify metafield types. Toggle a namespace to see what it adds to the product page. <b>Definitions are store level data</b>, so they are created in week 1 with your integration owner, not quietly by me.</p>'+
+ '<div class="seg" id="mseg" style="margin-bottom:12px"></div>'+
+ '<div class="grid g2">'+
+  '<div><div class="scroll" style="max-height:520px;overflow-y:auto"><table><thead><tr><th>namespace.key</th><th>Shopify type</th><th>Req</th></tr></thead><tbody id="mbody"></tbody></table></div></div>'+
+  '<div><div class="lbl" style="margin-bottom:8px">Rendered product page, 25 lb pair</div><div class="card" id="mprev"></div></div>'+
+ '</div>'+
+ '<div class="callout"><b>Why consolidate into namespaces at all.</b> One template reads <span class="mono">spec.*</span> and renders whatever is set. A mace and a squat rack use the same template and the same editing habit, so your staff learn one thing rather than seven. It also means the spec table, the filters, the feed and the structured data all read the same values, which is the only way they can be made to agree.</div>';
+}
+var NSTITLE={unit:"Purchase unit",spec:"Specifications",delivery:"Delivery",warning:"Warnings",grouping:"Family",feed:"Feed only, not rendered",seo:"SEO"};
+function mfRender(){
+ var rows=MF.filter(function(r){return nsOn[r[0]]});
+ $("#mbody").innerHTML=rows.map(function(r){
+  return '<tr><td class="mono" style="font-size:11.5px">'+esc(r[0]+"."+r[1])+'<div style="color:var(--muted);font-family:Barlow;font-size:12px">'+esc(r[3])+'</div></td>'+
+  '<td class="mono" style="font-size:11px;color:var(--patina)">'+esc(r[2])+'</td>'+
+  '<td>'+(r[4]?'<span class="pill p-shop">req</span>':'<span class="pill p-mute">opt</span>')+'</td></tr>';
+ }).join("") || '<tr><td colspan="3" style="color:var(--muted)">No namespace selected.</td></tr>';
+
+ var html='<div style="font-family:\'Barlow Condensed\';font-weight:700;font-size:21px;text-transform:uppercase">Rubber Hex Dumbbell</div>'+
+  '<div class="mono" style="font-size:12.5px;color:var(--iron);margin:2px 0 10px">25 lb Pair (50 lb total)</div>';
+ NS.forEach(function(ns){
+  if(!nsOn[ns]||ns==="feed"||ns==="seo")return;
+  var rows2=MF.filter(function(r){return r[0]===ns});
+  html+='<div class="lbl" style="margin:12px 0 4px">'+NSTITLE[ns]+'</div>';
+  if(ns==="warning"){
+   html+='<div class="guard fail" style="background:var(--warnSoft);color:var(--warn)"><span class="gid">!</span><span>WARNING: Cancer and reproductive harm. Lead, DINP. Rendered above add to cart, before the purchase completes, not inside a tab.</span></div>';
+   return;
+  }
+  html+='<dl class="kv" style="font-size:12.5px;display:grid;gap:3px">'+rows2.map(function(r){
+   return '<div style="display:grid;grid-template-columns:150px 1fr;gap:8px"><dt style="color:var(--muted)">'+esc(r[3])+'</dt><dd style="margin:0">'+esc(r[5])+'</dd></div>';
+  }).join("")+'</dl>';
+ });
+ if(nsOn.grouping) html+='<div class="lbl" style="margin:12px 0 4px">Other weights in this family</div><div class="mono" style="font-size:12px">hex-db-30  hex-db-35  hex-db-40</div>';
+ if(nsOn.feed) html+='<div class="callout" style="margin-top:12px">feed.* never renders. It is read by the Google channel only.</div>';
+ $("#mprev").innerHTML=html;
+ Array.prototype.forEach.call($("#mseg").children,function(c){c.setAttribute("aria-pressed",!!nsOn[c.dataset.ns])});
+}
+function mfInit(){
+ var s=$("#mseg");
+ NS.forEach(function(ns){
+  var n=MF.filter(function(r){return r[0]===ns}).length;
+  var b=document.createElement("button");b.type="button";b.textContent=ns+" ("+n+")";b.dataset.ns=ns;
+  b.addEventListener("click",function(){nsOn[ns]=!nsOn[ns];mfRender();});
+  s.appendChild(b);
+ });
+ mfRender();
+}
+
+/* ================= TAB 6 : SEO, SCHEMA, FEED ================= */
+var S={live:true,equiv:true,parent:true,traffic:true,opened:true,restored:false,warranty:false};
+function seoPanel(){
+ return '<h2 class="ph">Redirects, schema and feed condition</h2>'+
+ '<p class="lede">Deliverable 8. Three things that get decided wrong on most relaunches, each one here as a decision you can run yourself.</p>'+
+ '<div class="grid g2">'+
+  '<div class="card"><div class="lbl">1. Where does an old URL go</div>'+
+   '<p class="small" style="margin:6px 0 10px">Answer four questions about one old URL. Four buckets, and only four.</p>'+
+   '<div id="sq"></div>'+
+   '<div id="sverdict" style="margin-top:12px"></div>'+
+   '<ul class="tight small" style="margin-top:12px"><li>Never mass redirect to the homepage. Google treats it as a soft 404.</li><li>Never chain. A to B to C loses equity and trips crawl limits.</li><li>Match trailing slash and case exactly. Shopify will serve a redirect that never fires otherwise.</li><li>Shopify writes a redirect automatically when a handle changes on a live product. It writes nothing when a product is deleted.</li></ul>'+
+  '</div>'+
+  '<div class="card"><div class="lbl">2. Feed condition for Certified Open Box</div>'+
+   '<p class="small" style="margin:6px 0 10px">Google accepts three values and no others. Answer honestly and the value is decided for you.</p>'+
+   '<div id="scond"></div>'+
+   '<div id="scondout" style="margin-top:12px"></div>'+
+   '<div class="quote" style="margin-top:12px">Google Merchant Center, condition:\n\n  new          "has never been used ... in its original\n                packaging, which has not been opened"\n  refurbished  "professionally restored to working order\n                ... comes with a warranty"\n  used         "second hand ... the original packaging has\n                been opened or the original packaging is\n                missing"</div>'+
+  '</div>'+
+ '</div>'+
+ '<div class="card" style="margin-top:14px"><div class="lbl">3. The duplicate Product block</div>'+
+ '<p style="margin:8px 0 0;font-size:14px;color:var(--ink2)">Most review apps inject their own Product JSON-LD so they can carry AggregateRating. Dawn outputs Product JSON-LD too. Two Product blocks on one page is not a validation error, which is exactly why it survives a launch: Google picks one and you do not choose which. The pair usually disagrees about price.</p>'+
+ '<div class="grid g2" style="margin-top:12px">'+
+  '<div style="background:var(--badSoft);border-radius:3px;padding:11px"><div class="pill p-bad">What ships by default</div><div class="mono" style="font-size:12px;margin-top:7px;color:var(--bad)">theme   -> Product { price 119.00 }<br>app     -> Product { aggregateRating 4.7, price 59.50 }<br><br>Google reads one. Rich result may show the wrong price.</div></div>'+
+  '<div style="background:var(--okSoft);border-radius:3px;padding:11px"><div class="pill p-ok">What I ship</div><div class="mono" style="font-size:12px;margin-top:7px;color:var(--ok)">app schema OFF<br>theme   -> Product {<br>&nbsp;&nbsp;offers { 119.00, InStock },<br>&nbsp;&nbsp;aggregateRating read from the app object<br>}<br><br>One block. Rating equals the visible list.</div></div>'+
+ '</div>'+
+ '<p class="small" style="margin-top:10px">Verified with the Rich Results Test on one product from each of your seven categories, plus one out of stock variant, plus one product with zero reviews to confirm no empty AggregateRating is emitted. AggregateRating renders only when there are real reviews, which is your no invented ratings rule as code rather than as a promise.</p>'+
+ '</div>';
+}
+var SQ=[["live","The old URL still has an equivalent page on the new site"],["equiv","That equivalent is a genuine one to one match, same intent"],["parent","If not one to one, a parent category covers the same intent"],["traffic","The URL has links or organic traffic worth keeping"]];
+var SC=[["opened","The original packaging has been opened"],["restored","It was professionally restored to working order"],["warranty","It ships with a warranty"]];
+function seoRender(){
+ $("#sq").innerHTML=SQ.map(function(q){
+  return '<label class="chk" style="border-bottom:1px solid var(--line)"><input type="checkbox" data-k="'+q[0]+'"'+(S[q[0]]?" checked":"")+'><span class="ct">'+esc(q[1])+'</span></label>';
+ }).join("");
+ $("#scond").innerHTML=SC.map(function(q){
+  return '<label class="chk" style="border-bottom:1px solid var(--line)"><input type="checkbox" data-k="'+q[0]+'"'+(S[q[0]]?" checked":"")+'><span class="ct">'+esc(q[1])+'</span></label>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll('#sq input,#scond input'),function(i){
+  i.addEventListener("change",function(){S[this.dataset.k]=this.checked;seoRender();});
+ });
+ var b,why;
+ if(S.live&&S.equiv){b=["Keep the URL, or 301 one to one","p-ok"];why="The handle stays, or it moves and carries a single hop. No chain, no loss.";}
+ else if(S.live&&!S.equiv&&S.parent){b=["301 to the nearest parent collection","p-warn"];why="Not a match, but the same intent. The parent collection is the honest destination and it is not a soft 404.";}
+ else if(!S.traffic){b=["Deliberate 404","p-mute"];why="Nothing links to it and nobody lands on it. A 404 is the correct answer and a redirect would be noise in the map.";}
+ else {b=["410 Gone, or 301 to the parent with a note","p-bad"];why="There is traffic and no destination. This is the row that needs a human decision before launch, not a rule.";}
+ $("#sverdict").innerHTML='<div class="pill '+b[1]+'" style="font-size:12px;padding:5px 11px">'+esc(b[0])+'</div><p class="small" style="margin:7px 0 0">'+esc(why)+'</p>';
+
+ var v,ex;
+ if(!S.opened){v=["new","p-ok"];ex="Unopened original packaging. Condition is optional for new items, but set it anyway so the feed is explicit.";}
+ else if(S.restored&&S.warranty){v=["refurbished","p-warn"];ex="Professionally restored and warranted. Required field, so an empty value is a feed error rather than a default.";}
+ else {v=["used","p-shop"];ex="The packaging has been opened and it was not professionally restored with a warranty. Under Google's own definitions this is used. It cannot be submitted as new.";}
+ $("#scondout").innerHTML='<div class="mono" style="font-size:13px">feed.condition = <span class="pill '+v[1]+'" style="font-size:12px">'+v[0]+'</span></div><p class="small" style="margin:7px 0 0">'+esc(ex)+'</p>'+
+  '<p class="small" style="margin:7px 0 0;color:var(--ink2)">This is an operations decision, not a storefront one, so it stays with your operations owner. <span class="mono">feed.exclude</span> keeps the whole collection out of the feed until you have made it. The template still gets built unpublished in week 2.</p>';
+}
+function seoInit(){seoRender();}
+
+/* ================= TAB 7 : MEASUREMENT ================= */
+var EV=[
+["view_item","product page","pixel","product_viewed"],
+["view_item_list","collection page","pixel","collection_viewed"],
+["select_item","collection card click","pixel","clicked"],
+["add_to_cart","product page","pixel","product_added_to_cart"],
+["remove_from_cart","cart","pixel","product_removed_from_cart"],
+["view_cart","cart","pixel","cart_viewed"],
+["begin_checkout","checkout step 1","pixel","checkout_started"],
+["add_shipping_info","checkout","pixel","checkout_shipping_info_submitted"],
+["add_payment_info","checkout","pixel","payment_info_submitted"],
+["purchase","thank you page","pixel","checkout_completed"],
+["search","search results","pixel","search_submitted"],
+["refund","admin, or a marketplace return","none","no standard event exists"]
+];
+var mShow="all";
+function measPanel(){
+ return '<h2 class="ph">Events, identity and refunds</h2>'+
+ '<p class="lede">You asked for four things: fire once, carry correct item and order identity and value, <b>handle refunds</b>, and respect consent. Eleven of the twelve events come from the browser. One does not, and no theme work can change that.</p>'+
+ '<div class="seg" id="mvseg" style="margin-bottom:10px"></div>'+
+ '<div class="scroll"><table><thead><tr><th>GA4 event</th><th>Fires on</th><th>Source</th><th>Shopify standard event</th></tr></thead><tbody id="mvbody"></tbody></table></div>'+
+ '<div class="grid g2" style="margin-top:14px">'+
+  '<div class="card"><div class="lbl">The refund route that exists</div>'+
+  '<div class="mono" style="font-size:12px;margin-top:8px;line-height:1.7;color:var(--ink2)">'+
+  'Shopify refunds/create webhook<br>&nbsp;&nbsp;-&gt; read the parent order<br>&nbsp;&nbsp;-&gt; look up the client_id persisted at checkout<br>&nbsp;&nbsp;-&gt; GA4 Measurement Protocol refund event<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;with the original transaction_id, value, currency<br>&nbsp;&nbsp;-&gt; idempotency cache, because Shopify retries webhooks</div>'+
+  '<p class="small" style="margin-top:10px">Two consequences worth agreeing before scope closes. The client_id has to be captured and stored at checkout time or refunds arrive with nothing to match. And this handler is code that lives outside the theme and needs somewhere to run, so it is priced as an optional item rather than hidden in the base quote. Meta has no refund event either, so refund accuracy is a GA4 only outcome.</p></div>'+
+  '<div class="card"><div class="lbl">The quantity trap, specific to this catalog</div>'+
+  '<div class="scroll" style="margin-top:8px;border:none"><table><tbody>'+
+  '<tr><td class="mono" style="font-size:11.5px">item_id</td><td>SKU, because the SKU is the identifier you own</td></tr>'+
+  '<tr><td class="mono" style="font-size:11.5px">item_variant</td><td>variant title, which carries the unit string</td></tr>'+
+  '<tr><td class="mono" style="font-size:11.5px">quantity</td><td><b>1</b>, meaning one pair</td></tr>'+
+  '<tr><td class="mono" style="font-size:11.5px">price</td><td>the pack price</td></tr>'+
+  '<tr><td class="mono" style="font-size:11.5px">transaction_id</td><td>the Shopify order name, the one support uses</td></tr>'+
+  '</tbody></table></div>'+
+  '<p class="small" style="margin-top:10px">One line of a 25 lb pair is quantity <b>1</b> and two dumbbells. Sending 2 makes every unit economics report wrong and puts the feed and the analytics in disagreement. Items are a product attribute carried in item_variant, never in quantity.</p></div>'+
+ '</div>'+
+ '<div class="callout" style="border-left-color:var(--bad)"><b>The double count.</b> The usual way a Shopify store reports twice its revenue is two GA4 installations at once: the Google and YouTube channel, plus a gtag or GTM snippet pasted into theme.liquid by whoever came before. Both fire purchase. One source only. The theme carries no analytics snippet at all, and before launch I grep the theme for gtag, dataLayer, googletagmanager and analytics.js and show you the empty result.</div>'+
+ '<div class="callout"><b>Consent.</b> Pixels gated behind Shopify\'s customer privacy API. The banner loads before any marketing pixel and must not become the LCP element. Checked by loading with consent denied and confirming GA4 and Meta do not fire, then granting and confirming they do, with no duplicate purchase on the grant.</div>';
+}
+function measRender(){
+ var rows=EV.filter(function(e){return mShow==="all"||(mShow==="pixel"?e[2]==="pixel":e[2]!=="pixel")});
+ $("#mvbody").innerHTML=rows.map(function(e){
+  var none=e[2]!=="pixel";
+  return '<tr'+(none?' style="background:var(--badSoft)"':'')+'><td class="mono" style="font-size:12px'+(none?';color:var(--bad);font-weight:700':'')+'">'+esc(e[0])+'</td>'+
+  '<td>'+esc(e[1])+'</td>'+
+  '<td><span class="pill '+(none?"p-bad":"p-ok")+'">'+(none?"not in the browser":"web pixel")+'</span></td>'+
+  '<td class="mono" style="font-size:11.5px;color:var(--muted)">'+esc(e[3])+'</td></tr>';
+ }).join("");
+ Array.prototype.forEach.call($("#mvseg").children,function(c){c.setAttribute("aria-pressed",c.dataset.f===mShow)});
+}
+function measInit(){
+ var s=$("#mvseg");
+ [["all","All 12"],["pixel","From the browser"],["none","Needs a webhook"]].forEach(function(f){
+  var b=document.createElement("button");b.type="button";b.textContent=f[1];b.dataset.f=f[0];
+  b.addEventListener("click",function(){mShow=f[0];measRender();});
+  s.appendChild(b);
+ });
+ measRender();
+}
+
+/* ================= TAB 8 : QA ================= */
+var PAT=[
+["Single","25 lb kettlebell","nothing unusual","every category"],
+["Pair","25 lb hex dumbbell pair","per item price missing, cart says 1","free weights, maces and clubs"],
+["Set, fixed","4 piece club set","total weight wrong, pieces not listed","maces and clubs"],
+["Set, multi weight","5 to 50 lb dumbbell set","component list not rendered, G2 passes falsely","free weights"],
+["Plate pair by weight","45 lb bumper pair","shopper reads 45 lb as the pair total","free weights"],
+["Bar plus plates","starter barbell set","package count is 3, split shipment true","free weights, functional"],
+["Out of stock variant","35 lb pair, 0 on hand","unit still shown, add to cart off, schema availability correct","every category"],
+["Staged inventory","arriving after launch","published but unbuyable, excluded from the feed","the SKUs not in stock at launch"],
+["Freight only","squat rack","delivery block, return freight terms, no free shipping promise","storage, functional"],
+["Prop 65 flagged","rubber coated items","warning renders before add to cart, not inside a tab","per approved source data"],
+["Open Box","unpublished template","template renders, collection stays unpublished","one sample product"],
+["Mobile selection kept","any pair product","sticky bar loses the selected variant","iOS Safari, Android Chrome"]
+];
+var EXC=[
+["Missing from store","in the approved input, not published","block launch"],
+["Present but unpublished","published state does not match the input","block launch"],
+["Not in the approved input","published, and nobody approved it","block launch"],
+["Field disagrees with the input","title, price, SKU or unit metafield differs","fix or sign off per row"]
+];
+var qDone={};
+function qaPanel(){
+ return '<h2 class="ph">Reconciliation and the purchase patterns</h2>'+
+ '<p class="lede">Deliverable 9 is two different exercises and they get confused. Reconciliation asks <b>is the right thing published</b>. The pattern matrix asks <b>does the published thing describe itself correctly</b>. A catalog can pass one and fail the other.</p>'+
+ '<div class="grid g2">'+
+  '<div><div class="lbl" style="margin-bottom:8px">Pattern matrix. Nine surfaces per row.</div>'+
+   '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div class="bar" style="flex:1"><i id="qbar" style="width:0%"></i></div><span class="mono" style="font-size:12px" id="qnum"></span></div>'+
+   '<div class="rows" id="qrows"></div></div>'+
+  '<div><div class="lbl" style="margin-bottom:8px">Exception report, four classes only</div>'+
+   '<div class="rows">'+EXC.map(function(e){
+     return '<div class="row" style="padding:10px 12px"><div style="font-family:\'Barlow Condensed\';font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:13px">'+esc(e[0])+'</div>'+
+     '<div class="small" style="margin-top:2px">'+esc(e[1])+'</div>'+
+     '<div style="margin-top:5px"><span class="pill '+(e[2]==="block launch"?"p-bad":"p-warn")+'">'+esc(e[2])+'</span></div></div>';
+   }).join("")+'</div>'+
+   '<div class="callout" style="margin-top:12px"><b>Matched by SKU, not by ID.</b> The SKU is the only identifier that is yours rather than Shopify\'s, and it is the only one that survives a merge. That is why your own deliverable 9 says by SKU, and it is the right call.</div>'+
+   '<div class="callout" style="border-left-color:var(--iron)"><b>What the five shopper check is for.</b> Not to find bugs. To find the one sentence where a real person says "wait, is that one or two". The unit contract is the thing most likely to produce that sentence, which is why it is built and reviewable from week 2 and not from week 4.</div>'+
+  '</div>'+
+ '</div>'+
+ '<div class="callout"><b>The accessibility pass goes where the code is.</b> Dawn\'s base is reasonable. The places that break are the custom blocks: the pack type button group needs real radio semantics and a visible focus ring, the sticky mobile bar needs to not trap focus, the warning block needs to be read before the button rather than after it, and the spec table needs proper header scopes. Those are the four I would test first, with a keyboard and nothing else.</div>';
+}
+function qaRender(){
+ $("#qrows").innerHTML=PAT.map(function(p,i){
+  return '<label class="chk'+(qDone[i]?" done":"")+'"><input type="checkbox" data-i="'+i+'"'+(qDone[i]?" checked":"")+'>'+
+  '<span><span class="ct">'+esc(p[0])+'  <span class="mono" style="font-size:11.5px;color:var(--muted)">'+esc(p[1])+'</span></span>'+
+  '<span class="cs">Breaks as: '+esc(p[2])+'<br>Tested on: '+esc(p[3])+'</span></span></label>';
+ }).join("");
+ Array.prototype.forEach.call($("#qrows").querySelectorAll("input"),function(i){
+  i.addEventListener("change",function(){qDone[this.dataset.i]=this.checked;qaRender();});
+ });
+ var n=Object.keys(qDone).filter(function(k){return qDone[k]}).length;
+ $("#qbar").style.width=Math.round(n/PAT.length*100)+"%";
+ $("#qnum").textContent=n+" / "+PAT.length;
+}
+function qaInit(){qaRender();}
+
+/* ================= TAB 9 : PLAN ================= */
+var PLAN=[
+ {w:"Week 1",d:"Tue 10 to Fri 13 Nov",h:22,t:[
+  [3,"Access audit: staff scopes, Git repo, app inventory, plan tier","plan tier confirmed, combined listings question answered"],
+  [3,"Shared data register walked through and signed","GATE 1 register agreed with the integration owner"],
+  [4,"Dawn installed from Git to an unpublished theme, brand styling","preview theme live for review"],
+  [3,"Metafield definitions created with the integration owner present","38 definitions live"],
+  [3,"Unit contract agreed on one dumbbell family","GATE 2 unit wording signed off"],
+  [6,"One representative consolidation against the seven checks","GATE 3 merge path chosen per family"]]},
+ {w:"Week 2",d:"Mon 16 to Fri 20 Nov",h:32,t:[
+  [6,"Collections, navigation, breadcrumbs and search",""],
+  [4,"Search and Discovery filters on weight, pack type, material",""],
+  [8,"Product template: selector, price, stock, unit contract snippet",""],
+  [6,"Spec table, delivery block, warnings block, trust strip","all metafield driven blocks live"],
+  [3,"Mobile sticky add to cart preserving selection","tested on three real devices"],
+  [3,"Collection cards showing the purchase unit, related products",""],
+  [2,"Open Box collection and product templates, built unpublished","templates exist and stay unassigned"]]},
+ {w:"Week 3",d:"Mon 23 to Wed 25 Nov",h:22,t:[
+  [8,"Catalog population pass 1 from supplied content and images",""],
+  [4,"Variant titles generated and imported from the unit metafields","GATE 4 every variant passes the three guards"],
+  [4,"Merges executed family by family, for families that passed gate 3","exports taken, old products set to draft"],
+  [4,"Loyalty and review apps installed, configured, history mapped","app tiers confirmed in writing before install"],
+  [2,"Cart, About, Contact, FAQ and policy pages",""]],
+  gap:"Thu 26 and Fri 27 Nov assumed lost to Thanksgiving. No work, and no shared data changes."},
+ {w:"Week 4",d:"Mon 30 Nov to Fri 4 Dec",h:32,t:[
+  [4,"Redirect map imported and verified","zero chains, zero homepage redirects"],
+  [5,"Structured data built and validated against visible facts","Rich Results Test clean on nine sample products"],
+  [6,"GA4 events, consent checks, Google channel feed","one purchase per checkout in DebugView"],
+  [4,"Accessibility pass: keyboard, focus, labels, contrast, tap targets",""],
+  [4,"Performance pass against your build rules and lab protocol","documented run of the agreed protocol"],
+  [5,"Five shopper usability check on preview, plus fixes","observed confusion logged and fixed"],
+  [4,"Catalog reconciliation by SKU with exception report","GATE 5 exception report at zero, or accepted"]]},
+ {w:"Launch",d:"Mon 7 to Thu 10 Dec",h:12,t:[
+  [4,"Freeze. Reconciliation re-run, go or no go","GATE 6 go or no go decision"],
+  [4,"Controlled soft launch, theme published, redirects live","live in your 8 to 10 Dec window"],
+  [2,"Purchase through fulfilment and refund rehearsal on the live store","one order placed, fulfilled and refunded end to end"],
+  [2,"Handoff: editing guide, recorded walkthrough, app cost list, rollback",""]]}
+];
+function planPanel(){
+ var tot=PLAN.reduce(function(a,p){return a+p.h},0);
+ return '<h2 class="ph">Four weeks to 8 December</h2>'+
+ '<p class="lede">Apply item 5. <b>'+tot+' hours</b> across your six delivery phases, with six gates. A gate is a point where the work stops until someone signs. The fee and the optional item prices are in the letter, deliberately not on this page, so a change to either costs you no republish and me no rebuild.</p>'+
+ '<div class="counts">'+PLAN.map(function(p){
+  return '<div class="cnt"><div class="num">'+p.h+'</div><div class="cl">'+esc(p.w)+'</div></div>';
+ }).join("")+'<div class="cnt" style="border-color:var(--iron)"><div class="num" style="color:var(--iron)">'+tot+'</div><div class="cl">total hours</div></div></div>'+
+ PLAN.map(function(p){
+  return '<div class="week"><div class="whead"><span class="wn">'+esc(p.w)+'</span><span class="wd">'+esc(p.d)+'</span><span class="wh">'+p.h+' h</span></div>'+
+   p.t.map(function(t){
+    return '<div class="task"><span class="th">'+t[0]+'h</span><span class="tt">'+esc(t[1])+(t[2]?'<span class="tg">'+esc(t[2])+'</span>':'')+'</span></div>';
+   }).join("")+
+   (p.gap?'<div class="gateline" style="background:var(--surface2);color:var(--muted)">'+esc(p.gap)+'</div>':'')+
+  '</div>';
+ }).join("")+
+ '<div class="callout" style="border-left-color:var(--iron)"><b>Why week 3 is 22 hours and not 32.</b> A kickoff around 10 November puts week 3 across Thanksgiving. That is two working days gone, and your team and the app vendors are gone with them. It is removed from the plan rather than absorbed quietly, because a plan that pretends those days exist is the plan that discovers it in week 4.</div>'+
+ '<div class="callout"><b>What would move this.</b> Final catalog counts materially above 600 sellable SKUs, or supplied content arriving late. Population is the one line that scales linearly with the catalog. Your own post says counts are confirmed before award, which is the right place for it.</div>';
+}
+function planInit(){}
+
+/* ================= WIRING ================= */
+var TABS=[
+ ["unit","Unit contract",unitPanel,unitInit],
+ ["group","Grouping",groupPanel,groupInit],
+ ["data","Shared data",dataPanel,dataInit],
+ ["theme","Theme and apps",themePanel,themeInit],
+ ["specs","Metafields",mfPanel,mfInit],
+ ["seo","SEO and feed",seoPanel,seoInit],
+ ["measure","Measurement",measPanel,measInit],
+ ["qa","Launch QA",qaPanel,qaInit],
+ ["plan","Four weeks",planPanel,planInit]
+];
+var nav=$("#tabs"),panels=$("#panels"),built={};
+TABS.forEach(function(t,i){
+ var b=document.createElement("button");
+ b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);
+ b.innerHTML='<span class="n">'+String(i+1).padStart(2,"0")+'</span>'+t[1];
+ b.addEventListener("click",function(){show(i)});
+ nav.appendChild(b);
+ var s=document.createElement("section");
+ s.className="panel";s.setAttribute("role","tabpanel");s.hidden=i!==0;
+ panels.appendChild(s);
+});
+function show(i){
+ Array.prototype.forEach.call(nav.children,function(c,j){c.setAttribute("aria-selected",j===i)});
+ Array.prototype.forEach.call(panels.children,function(c,j){c.hidden=j!==i});
+ if(!built[i]){panels.children[i].innerHTML=TABS[i][2]();TABS[i][3]();built[i]=true;}
+ if(i>0)nav.children[i].scrollIntoView({block:"nearest",inline:"nearest"});
+}
+show(0);
+})();
+</script>
+
+</body>
+</html>

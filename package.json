@@ -1,0 +1,10 @@
+{
+  "name": "philosophy-gym-relaunch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shopify relaunch build plan. Nine tabs. Static, no build step.",
+  "scripts": {
+    "dev": "node init && python3 -m http.server 8080",
+    "deploy": "vercel --prod"
+  }
+}
